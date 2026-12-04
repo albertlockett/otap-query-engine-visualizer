@@ -52,7 +52,9 @@ npm run dev
 ```
 
 Open the Vite URL (default <http://localhost:5173>). The dev server proxies
-`/api` and `/proto` to the backend on port 3000.
+`/api` and `/proto` to the backend on port 4747. Override the backend port with
+`--port <N>` or the `EXPR_VISUALIZER_PORT` env var (update the Vite proxy to
+match).
 
 ## Using it
 

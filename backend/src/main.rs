@@ -66,7 +66,7 @@ struct TraceResponse {
 }
 
 /// Default port when `--port` / `EXPR_VISUALIZER_PORT` is not set.
-const DEFAULT_PORT: u16 = 3000;
+const DEFAULT_PORT: u16 = 4747;
 
 #[tokio::main]
 async fn main() {
