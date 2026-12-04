@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["core", "backend"]
+
+[workspace.package]
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+otel-arrow-dfe-query-engine = { path = "../otel-arrow-2/rust/otap-dataflow/crates/query-engine" }
+otel-arrow-dfe-query-engine-languages = { path = "../otel-arrow-2/rust/otap-dataflow/crates/query-engine-languages" }
+otel-arrow-dfe-pdata = { path = "../otel-arrow-2/rust/otap-dataflow/crates/pdata", features = ["testing"] }
+otel-arrow-dfe-engine = { path = "../otel-arrow-2/rust/otap-dataflow/crates/engine" }
+otel-arrow-contrib-data-engine-expressions = "0.1.1"
+otel-arrow-contrib-data-engine-parser-abstractions = "0.1.1"
+datafusion = { version = "55.1", default-features = false }
+arrow = { version = "59.3" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+axum = "0.8.4"
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "net", "macros"] }
+base64 = "0.23.0"
+prost = "0.14"
+tower-http = { version = "0.6", features = ["cors"] }
+expr-visualizer-core = { path = "core" }
