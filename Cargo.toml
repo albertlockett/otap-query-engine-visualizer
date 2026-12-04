@@ -7,6 +7,8 @@ edition = "2024"
 license = "Apache-2.0"
 
 [workspace.dependencies]
+# The otel-arrow crates below track a branch, so Cargo.lock pins the current tip
+# until you run `cargo update` to re-pin to the latest commit on that branch.
 otel-arrow-dfe-query-engine = { git = "https://github.com/albertlockett/otel-arrow.git", branch = "albert/query-engine-expr-extensions" }
 otel-arrow-dfe-query-engine-languages = { git = "https://github.com/albertlockett/otel-arrow.git", branch = "albert/query-engine-expr-extensions" }
 otel-arrow-dfe-pdata = { git = "https://github.com/albertlockett/otel-arrow.git", branch = "albert/query-engine-expr-extensions", features = ["testing"] }
