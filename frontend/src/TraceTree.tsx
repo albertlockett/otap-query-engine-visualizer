@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import type { RuntimeResult, TraceNode } from './types'
+import type { LeafDetail, RuntimeResult, TraceNode } from './types'
 
 /** Renders a trace as a tree of collapsible nodes. */
 export function TraceTree({ root }: { root: TraceNode }) {
@@ -34,15 +34,7 @@ function Node({ node, depth }: { node: TraceNode; depth: number }) {
       {node.eval && (
         <div className="detail" style={{ paddingLeft: `${depth * 1.25 + 2.1}rem` }}>
           {node.eval.logicalExpr && <code className="expr">{node.eval.logicalExpr}</code>}
-          <div className="flags">
-            <span className="flag">{node.eval.kind}</span>
-            {node.eval.shortCircuit && (
-              <span className="flag">short-circuit: {node.eval.shortCircuit}</span>
-            )}
-            {node.eval.alignChildrenToRecord !== undefined && (
-              <span className="flag">align: {String(node.eval.alignChildrenToRecord)}</span>
-            )}
-          </div>
+          <LeafFlags eval={node.eval} />
         </div>
       )}
 
@@ -54,6 +46,43 @@ function Node({ node, depth }: { node: TraceNode; depth: number }) {
         </div>
       )}
     </div>
+  )
+}
+
+/** Renders a leaf's kind, join flags, and projection/eval options as scannable badges. */
+function LeafFlags({ eval: leaf }: { eval: LeafDetail }) {
+  const o = leaf.options
+  return (
+    <div className="flags">
+      <span className="flag kind-flag">{leaf.kind}</span>
+      {leaf.shortCircuit && <span className="flag">short-circuit: {leaf.shortCircuit}</span>}
+      {leaf.alignChildrenToRecord !== undefined && (
+        <BoolFlag label="align children to record" on={leaf.alignChildrenToRecord} />
+      )}
+      {leaf.defaultNullChildren !== undefined && (
+        <BoolFlag label="default null children" on={leaf.defaultNullChildren} />
+      )}
+      {o && (
+        <>
+          <BoolFlag label="downcast dicts" on={o.downcastDicts} />
+          <BoolFlag label="sanitize dicts" on={o.sanitizeDicts} />
+          <BoolFlag label="default null columns" on={o.defaultNullColumns} />
+          <BoolFlag label="anyval as struct" on={o.evalAnyvalAsStruct} />
+          <BoolFlag label="attr key case-sensitive" on={o.attrKeyCaseSensitive} />
+          <BoolFlag label="missing data passes" on={o.missingDataPasses} />
+        </>
+      )}
+    </div>
+  )
+}
+
+/** A boolean property badge, highlighted when on and dimmed when off. */
+function BoolFlag({ label, on }: { label: string; on: boolean }) {
+  return (
+    <span className={`flag bool ${on ? 'on' : 'off'}`}>
+      <span className="mark">{on ? '\u2713' : '\u00d7'}</span>
+      {label}
+    </span>
   )
 }
 

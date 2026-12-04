@@ -80,15 +80,18 @@ fn trace_planned(
     let exec_state = ExecutionState::default();
     let eval_ctx = EvalContext::new(&session_ctx, &exec_state);
 
-    match mode {
-        EvalMode::Value => {
-            let _ = wrapped.execute_as_value(batch, &eval_ctx)?;
-        }
+    // The plan is already built, so an evaluation error is recorded on the trace rather than
+    // thrown away: the tree still shows the plan and whatever runtime was captured before the
+    // failure.
+    let eval_error = match mode {
+        EvalMode::Value => wrapped.execute_as_value(batch, &eval_ctx).err(),
         EvalMode::IdMask => {
             let mut pool = IdBitmapPool::new();
-            let _ = wrapped.execute_as_id_mask(batch, &eval_ctx, &mut pool)?;
+            wrapped
+                .execute_as_id_mask(batch, &eval_ctx, &mut pool)
+                .err()
         }
-    }
+    };
 
     fill_runtime(&mut root, &sink);
 
@@ -96,6 +99,7 @@ fn trace_planned(
         query: query.to_string(),
         signal: render_signal(signal),
         root,
+        error: eval_error.map(|e| e.to_string()),
     })
 }
 

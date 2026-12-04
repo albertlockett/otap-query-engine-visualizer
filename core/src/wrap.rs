@@ -10,7 +10,7 @@
 
 use otel_arrow_dfe_query_engine::pipeline::expr::{LeafEval, ScopedExpr};
 
-use crate::trace::{LeafDetail, TraceNode};
+use crate::trace::{LeafDetail, LeafOptions, TraceNode};
 use crate::tracing_node::{Sink, TracingNode};
 
 /// Wraps every node of `expr` in a tracing `Custom` node and builds the matching skeleton.
@@ -126,42 +126,71 @@ fn scope_of(node: &ScopedExpr) -> Option<String> {
     }
 }
 
+/// The join-node flags surfaced on a JoinAndEval's leaf detail.
+#[derive(Default)]
+struct JoinFlags {
+    short_circuit: Option<String>,
+    align_children_to_record: Option<bool>,
+    default_null_children: Option<bool>,
+}
+
 /// Renders the leaf-eval detail of an Eval or JoinAndEval node.
 fn leaf_of(node: &ScopedExpr) -> Option<LeafDetail> {
     match node {
-        ScopedExpr::Eval { eval, .. } => Some(leaf_detail(eval, None, None)),
+        ScopedExpr::Eval { eval, .. } => Some(leaf_detail(eval, JoinFlags::default())),
         ScopedExpr::JoinAndEval {
             eval,
             short_circuit,
             align_children_to_record,
+            default_null_children,
             ..
         } => Some(leaf_detail(
             eval,
-            short_circuit.as_ref().map(|s| format!("{s:?}")),
-            Some(*align_children_to_record),
+            JoinFlags {
+                short_circuit: short_circuit.as_ref().map(|s| format!("{s:?}")),
+                align_children_to_record: Some(*align_children_to_record),
+                default_null_children: Some(*default_null_children),
+            },
         )),
         _ => None,
     }
 }
 
-/// Builds a [`LeafDetail`] from a [`LeafEval`].
-fn leaf_detail(
-    eval: &LeafEval,
-    short_circuit: Option<String>,
-    align_children_to_record: Option<bool>,
-) -> LeafDetail {
-    match eval {
-        LeafEval::DatafusionExpr { logical_expr, .. } => LeafDetail {
-            kind: "DatafusionExpr".to_string(),
-            logical_expr: Some(logical_expr.to_string()),
-            short_circuit,
-            align_children_to_record,
-        },
-        LeafEval::BatchEval(batch_eval) => LeafDetail {
-            kind: "BatchEval".to_string(),
-            logical_expr: Some(format!("{batch_eval:?}")),
-            short_circuit,
-            align_children_to_record,
-        },
+/// Builds a [`LeafDetail`] from a [`LeafEval`] and its enclosing node's join flags.
+fn leaf_detail(eval: &LeafEval, join: JoinFlags) -> LeafDetail {
+    let (kind, logical_expr, options) = match eval {
+        LeafEval::DatafusionExpr {
+            logical_expr,
+            projection_opts,
+            eval_anyval_as_struct,
+            attr_key_case_sensitive,
+            missing_data_passes,
+            ..
+        } => (
+            "DatafusionExpr".to_string(),
+            Some(logical_expr.to_string()),
+            Some(LeafOptions {
+                downcast_dicts: projection_opts.downcast_dicts,
+                sanitize_dicts: projection_opts.sanitize_dicts,
+                default_null_columns: projection_opts.default_null_columns,
+                eval_anyval_as_struct: *eval_anyval_as_struct,
+                attr_key_case_sensitive: *attr_key_case_sensitive,
+                missing_data_passes: *missing_data_passes,
+            }),
+        ),
+        LeafEval::BatchEval(batch_eval) => (
+            "BatchEval".to_string(),
+            Some(format!("{batch_eval:?}")),
+            None,
+        ),
+    };
+
+    LeafDetail {
+        kind,
+        logical_expr,
+        options,
+        short_circuit: join.short_circuit,
+        align_children_to_record: join.align_children_to_record,
+        default_null_children: join.default_null_children,
     }
 }

@@ -18,6 +18,11 @@ pub struct Trace {
 
     /// The root of the expression tree.
     pub root: TraceNode,
+
+    /// An evaluation error, if the plan built but running it failed. The tree still shows the
+    /// plan structure and whatever runtime was captured before the error.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
 }
 
 /// One node in the expression tree.
@@ -57,13 +62,49 @@ pub struct LeafDetail {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub logical_expr: Option<String>,
 
+    /// Projection and evaluation flags, for a DatafusionExpr leaf.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<LeafOptions>,
+
     /// The short-circuit strategy, for a JoinAndEval node that has one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub short_circuit: Option<String>,
 
-    /// Whether children are forced into root row order before the join.
+    /// Whether children are forced into root row order before the join, for a JoinAndEval node.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub align_children_to_record: Option<bool>,
+
+    /// Whether a null placeholder stands in for a child that evaluates to absent, for a
+    /// JoinAndEval node.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub default_null_children: Option<bool>,
+}
+
+/// Projection and evaluation flags of a DatafusionExpr leaf.
+///
+/// These are the switches the planner sets per node that change how the expression reads its
+/// batch and handles absent data. They are the properties most likely to explain a surprising
+/// result, so they are surfaced on every leaf.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LeafOptions {
+    /// Downcast dictionary columns to their native type before evaluation.
+    pub downcast_dicts: bool,
+
+    /// Sanitize dictionary columns (drop orphaned keys) before evaluation.
+    pub sanitize_dicts: bool,
+
+    /// Substitute null placeholders for columns that are absent.
+    pub default_null_columns: bool,
+
+    /// Keep AnyValue columns as structs rather than splitting them into typed columns.
+    pub eval_anyval_as_struct: bool,
+
+    /// Match attribute keys case-sensitively.
+    pub attr_key_case_sensitive: bool,
+
+    /// Treat absent data as a pass rather than a fail.
+    pub missing_data_passes: bool,
 }
 
 /// What a node produced when evaluated against the sample batch.

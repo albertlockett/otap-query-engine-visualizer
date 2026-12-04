@@ -6,6 +6,7 @@ export interface Trace {
   query: string
   signal: string
   root: TraceNode
+  error?: string
 }
 
 export interface TraceNode {
@@ -20,8 +21,19 @@ export interface TraceNode {
 export interface LeafDetail {
   kind: string
   logicalExpr?: string
+  options?: LeafOptions
   shortCircuit?: string
   alignChildrenToRecord?: boolean
+  defaultNullChildren?: boolean
+}
+
+export interface LeafOptions {
+  downcastDicts: boolean
+  sanitizeDicts: boolean
+  defaultNullColumns: boolean
+  evalAnyvalAsStruct: boolean
+  attrKeyCaseSensitive: boolean
+  missingDataPasses: boolean
 }
 
 export interface RuntimeResult {
