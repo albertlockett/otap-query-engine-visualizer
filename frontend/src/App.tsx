@@ -9,6 +9,7 @@ import {
   loadHistory,
   loadSession,
   pushHistory,
+  removeHistory,
   saveSession,
   type HistoryEntry,
 } from './storage'
@@ -102,14 +103,19 @@ export default function App() {
 
         <label className="query">
           Expression
-          <input
+          <textarea
+            className="query-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') run()
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault()
+                run()
+              }
             }}
             placeholder="severity_number > 9"
             spellCheck={false}
+            rows={1}
           />
         </label>
 
@@ -123,15 +129,24 @@ export default function App() {
           <span className="history-label">Recent</span>
           <div className="history-list">
             {history.map((entry, i) => (
-              <button
-                key={`${entry.signal}:${entry.query}:${i}`}
-                className="history-item"
-                title={`${entry.signal}: ${entry.query}`}
-                onClick={() => recall(entry)}
-              >
-                <span className="history-signal">{entry.signal}</span>
-                <code>{entry.query}</code>
-              </button>
+              <div key={`${entry.signal}:${entry.query}:${i}`} className="history-item">
+                <button
+                  className="history-recall"
+                  title={`${entry.signal}: ${entry.query}`}
+                  onClick={() => recall(entry)}
+                >
+                  <span className="history-signal">{entry.signal}</span>
+                  <code>{entry.query}</code>
+                </button>
+                <button
+                  className="history-delete"
+                  aria-label="remove"
+                  title="Remove"
+                  onClick={() => setHistory(removeHistory(entry))}
+                >
+                  {'\u00d7'}
+                </button>
+              </div>
             ))}
           </div>
           <button className="history-clear" onClick={() => setHistory(clearHistory())}>

@@ -62,6 +62,19 @@ export function pushHistory(entry: HistoryEntry): HistoryEntry[] {
   return next
 }
 
+/** Removes the entry matching `query` and `signal`, returning the remaining list. */
+export function removeHistory(entry: HistoryEntry): HistoryEntry[] {
+  const next = loadHistory().filter(
+    (e) => !(e.query === entry.query && e.signal === entry.signal),
+  )
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(next))
+  } catch {
+    // See saveSession.
+  }
+  return next
+}
+
 export function clearHistory(): HistoryEntry[] {
   try {
     localStorage.removeItem(HISTORY_KEY)

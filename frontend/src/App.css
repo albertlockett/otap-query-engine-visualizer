@@ -63,7 +63,7 @@ header p {
 }
 
 .controls select,
-.controls input {
+.controls .query-input {
   background: var(--panel);
   color: var(--text);
   border: 1px solid var(--border);
@@ -72,8 +72,14 @@ header p {
   font-size: 0.9rem;
 }
 
-.controls input {
+.controls .query-input {
   font-family: var(--mono);
+  resize: vertical;
+  min-height: 2.4rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  field-sizing: content;
 }
 
 .controls button {
@@ -118,14 +124,11 @@ header p {
 
 .history-item {
   display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+  align-items: stretch;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.2rem 0.6rem;
-  cursor: pointer;
-  white-space: nowrap;
+  overflow: hidden;
   flex-shrink: 0;
 }
 
@@ -133,14 +136,25 @@ header p {
   border-color: var(--accent);
 }
 
-.history-item .history-signal {
+.history-recall {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  padding: 0.2rem 0.3rem 0.2rem 0.65rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.history-recall .history-signal {
   color: var(--muted);
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 
-.history-item code {
+.history-recall code {
   color: var(--text);
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -148,6 +162,22 @@ header p {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.history-delete {
+  background: none;
+  border: none;
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.history-delete:hover {
+  color: var(--fail);
+  background: rgba(207, 75, 75, 0.12);
 }
 
 .history-clear {
