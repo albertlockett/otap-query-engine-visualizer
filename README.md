@@ -24,8 +24,10 @@ on.
   pinned to the same commit the otel-arrow repo uses so the field numbers match
   the engine's generated types.
 
-The Rust crates depend on the query-engine by path, expecting the `otel-arrow-2`
-checkout as a sibling of this directory.
+The Rust crates depend on the query-engine as a git dependency on the
+`albert/query-engine-expr-extensions` branch of
+<https://github.com/albertlockett/otel-arrow>, which carries the public
+expression-planning API this project builds on.
 
 ## Running
 

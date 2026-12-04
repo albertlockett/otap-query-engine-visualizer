@@ -64,7 +64,7 @@ otel-arrow-2/rust/otap-dataflow/crates/query-engine/
              real eval, and records per-node results into a shared sink; plus
              a pass that wraps every node and builds a matching Trace skeleton,
              and serde serialization
-  backend/   axum server; depends on query-engine by path; serves the OTel
+  backend/   axum server; depends on query-engine as a git dep; serves the OTel
              .proto files under /proto; POST /api/trace
              {query, signal_type, data: base64(protobuf)} -> Trace JSON
   frontend/  Vite + React + TypeScript; encodes OTLP/JSON to protobuf in the

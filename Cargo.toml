@@ -7,10 +7,10 @@ edition = "2024"
 license = "Apache-2.0"
 
 [workspace.dependencies]
-otel-arrow-dfe-query-engine = { path = "../otel-arrow-2/rust/otap-dataflow/crates/query-engine" }
-otel-arrow-dfe-query-engine-languages = { path = "../otel-arrow-2/rust/otap-dataflow/crates/query-engine-languages" }
-otel-arrow-dfe-pdata = { path = "../otel-arrow-2/rust/otap-dataflow/crates/pdata", features = ["testing"] }
-otel-arrow-dfe-engine = { path = "../otel-arrow-2/rust/otap-dataflow/crates/engine" }
+otel-arrow-dfe-query-engine = { git = "https://github.com/albertlockett/otel-arrow.git", branch = "albert/query-engine-expr-extensions" }
+otel-arrow-dfe-query-engine-languages = { git = "https://github.com/albertlockett/otel-arrow.git", branch = "albert/query-engine-expr-extensions" }
+otel-arrow-dfe-pdata = { git = "https://github.com/albertlockett/otel-arrow.git", branch = "albert/query-engine-expr-extensions", features = ["testing"] }
+otel-arrow-dfe-engine = { git = "https://github.com/albertlockett/otel-arrow.git", branch = "albert/query-engine-expr-extensions" }
 otel-arrow-contrib-data-engine-expressions = "0.1.1"
 otel-arrow-contrib-data-engine-parser-abstractions = "0.1.1"
 datafusion = { version = "55.1", default-features = false }

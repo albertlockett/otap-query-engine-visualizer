@@ -2820,6 +2820,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-channel"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "thiserror",
  "tokio",
@@ -2828,6 +2829,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-component-inventory-syntax"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "proc-macro2",
  "syn 2.0.119",
@@ -2836,6 +2838,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-config"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "byte-unit",
  "hashbrown 0.17.2",
@@ -2855,6 +2858,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-engine"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "async-channel",
  "async-trait",
@@ -2892,6 +2896,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-engine-macros"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "otel-arrow-dfe-component-inventory-syntax",
  "proc-macro2",
@@ -2902,10 +2907,12 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-expohisto"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 
 [[package]]
 name = "otel-arrow-dfe-pdata"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "ahash",
  "arrow",
@@ -2946,6 +2953,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-pdata-codec"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "bytes",
  "linkme",
@@ -2960,6 +2968,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-pdata-otlp-macros"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "otel-arrow-dfe-pdata-otlp-model",
  "proc-macro2",
@@ -2970,6 +2979,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-pdata-otlp-model"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "tonic-prost-build",
 ]
@@ -2977,10 +2987,12 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-pdata-views"
 version = "0.54.1"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 
 [[package]]
 name = "otel-arrow-dfe-query-engine"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "arrow",
  "async-trait",
@@ -3003,6 +3015,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-query-engine-languages"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "chrono",
  "iso8601",
@@ -3016,6 +3029,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-state"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "chrono",
  "flume",
@@ -3031,6 +3045,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-telemetry"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "arc-swap",
  "async-channel",
@@ -3060,6 +3075,7 @@ dependencies = [
 [[package]]
 name = "otel-arrow-dfe-telemetry-macros"
 version = "0.68.0"
+source = "git+https://github.com/albertlockett/otel-arrow.git?branch=albert%2Fquery-engine-expr-extensions#3b6c1daf1cdc7be709e6868856768f53767b5c3a"
 dependencies = [
  "proc-macro2",
  "quote",
