@@ -252,14 +252,47 @@ section h2 {
   color: var(--accent);
 }
 
+.leaf-kind {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05rem 0.4rem;
+}
+
+/* Labeled fields under a node */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.15rem 0 0.4rem;
+}
+
+.field {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.field-label {
+  flex-shrink: 0;
+  width: 5.5rem;
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.field-value {
+  min-width: 0;
+}
+
 .scope {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.75rem;
-}
-
-.detail {
-  padding-bottom: 0.3rem;
 }
 
 .expr {
@@ -277,7 +310,6 @@ section h2 {
   display: flex;
   gap: 0.35rem;
   flex-wrap: wrap;
-  margin-top: 0.35rem;
 }
 
 .flag {
@@ -288,10 +320,6 @@ section h2 {
   border-radius: 4px;
   padding: 0.08rem 0.4rem;
   white-space: nowrap;
-}
-
-.flag.kind-flag {
-  color: var(--text);
 }
 
 .flag.bool {
@@ -323,20 +351,11 @@ section h2 {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-left: auto;
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
   font-family: var(--mono);
   font-size: 0.72rem;
   border: 1px solid var(--border);
-}
-
-.runtime.pass {
-  border-color: rgba(46, 160, 67, 0.5);
-}
-
-.runtime.fail {
-  border-color: rgba(207, 75, 75, 0.4);
 }
 
 .runtime .rk {
