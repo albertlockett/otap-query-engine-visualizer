@@ -59,13 +59,25 @@ pub struct CapturedMask {
     pub ids: Option<Vec<u32>>,
 }
 
-/// Shared store of per-node captures, filled during evaluation.
-pub type Sink = Rc<RefCell<HashMap<String, Capture>>>;
+/// Shared store of per-node captures and the id of the node that failed, filled during
+/// evaluation.
+pub type Sink = Rc<RefCell<SinkInner>>;
+
+/// The contents of a [`Sink`].
+#[derive(Debug, Default)]
+pub struct SinkInner {
+    /// Per-node captures, keyed by node id.
+    pub captures: HashMap<String, Capture>,
+
+    /// The id of the node whose evaluation errored. The deepest (innermost) failing node wins,
+    /// since the error bubbles up through its ancestors' wrappers.
+    pub failed_id: Option<String>,
+}
 
 /// Creates an empty [`Sink`].
 #[must_use]
 pub fn new_sink() -> Sink {
-    Rc::new(RefCell::new(HashMap::new()))
+    Rc::new(RefCell::new(SinkInner::default()))
 }
 
 /// A `ScopedExpr` node wrapped so its evaluation is recorded.
@@ -96,7 +108,19 @@ impl TracingNode {
     }
 
     fn record(&self, capture: Capture) {
-        let _ = self.sink.borrow_mut().insert(self.id.clone(), capture);
+        let _ = self
+            .sink
+            .borrow_mut()
+            .captures
+            .insert(self.id.clone(), capture);
+    }
+
+    /// Records this node as the failure point, unless a deeper node already claimed it.
+    fn record_failure(&self) {
+        let mut sink = self.sink.borrow_mut();
+        if sink.failed_id.is_none() {
+            sink.failed_id = Some(self.id.clone());
+        }
     }
 }
 
@@ -106,7 +130,12 @@ impl ScopedExprExt for TracingNode {
         otap_batch: &OtapArrowRecords,
         eval_ctx: &EvalContext<'_>,
     ) -> Result<Option<ScopedValue>> {
-        let result = self.inner.execute_as_value(otap_batch, eval_ctx)?;
+        let result = self
+            .inner
+            .execute_as_value(otap_batch, eval_ctx)
+            .inspect_err(|_| {
+                self.record_failure();
+            })?;
         self.record(Capture::Value(result.as_ref().map(capture_value)));
         Ok(result)
     }
@@ -117,7 +146,12 @@ impl ScopedExprExt for TracingNode {
         eval_ctx: &EvalContext<'_>,
         pool: &mut IdBitmapPool,
     ) -> Result<ScopedIdMask> {
-        let result = self.inner.execute_as_id_mask(otap_batch, eval_ctx, pool)?;
+        let result = self
+            .inner
+            .execute_as_id_mask(otap_batch, eval_ctx, pool)
+            .inspect_err(|_| {
+                self.record_failure();
+            })?;
         self.record(Capture::IdMask(capture_mask(&result)));
         Ok(result)
     }

@@ -49,6 +49,10 @@ pub struct TraceNode {
     /// What the node produced at runtime, if it was evaluated.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub runtime: Option<RuntimeResult>,
+
+    /// Whether this is the node whose evaluation failed.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub failed: bool,
 }
 
 /// The leaf evaluation carried by an Eval or JoinAndEval node.

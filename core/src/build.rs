@@ -93,7 +93,11 @@ fn trace_planned(
         }
     };
 
+    let failed_id = sink.borrow().failed_id.clone();
     fill_runtime(&mut root, &sink);
+    if let Some(id) = &failed_id {
+        mark_failed(&mut root, id);
+    }
 
     Ok(Trace {
         query: query.to_string(),
@@ -111,10 +115,21 @@ pub fn fill_runtime(node: &mut TraceNode, sink: &Sink) {
     }
 }
 
+/// Flags the node whose evaluation failed, so the UI can point to it.
+fn mark_failed(node: &mut TraceNode, failed_id: &str) {
+    if node.id == failed_id {
+        node.failed = true;
+        return;
+    }
+    for child in &mut node.children {
+        mark_failed(child, failed_id);
+    }
+}
+
 /// Reads a node's recorded runtime result from the sink.
 fn runtime_of(id: &str, sink: &Sink) -> Option<RuntimeResult> {
-    let captures = sink.borrow();
-    let capture = captures.get(id)?;
+    let sink = sink.borrow();
+    let capture = sink.captures.get(id)?;
     Some(match capture {
         Capture::Value(None) => RuntimeResult {
             result_kind: "absent".to_string(),

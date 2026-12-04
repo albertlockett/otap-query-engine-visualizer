@@ -18,7 +18,7 @@ function Node({ node, depth }: { node: TraceNode; depth: number }) {
   const fieldIndent = `${depth * 1.25 + 2.1}rem`
 
   return (
-    <div className="node">
+    <div className={`node${node.failed ? ' node-failed' : ''}`}>
       <div className="node-row" style={{ paddingLeft: indent }}>
         <button
           className="toggle"
@@ -30,6 +30,7 @@ function Node({ node, depth }: { node: TraceNode; depth: number }) {
         </button>
         <span className="kind">{node.kind}</span>
         {node.eval && <span className="leaf-kind">{node.eval.kind}</span>}
+        {node.failed && <span className="failed-tag">failed here</span>}
       </div>
 
       <div className="fields" style={{ paddingLeft: fieldIndent }}>

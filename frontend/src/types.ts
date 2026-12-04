@@ -16,6 +16,7 @@ export interface TraceNode {
   eval?: LeafDetail
   children: TraceNode[]
   runtime?: RuntimeResult
+  failed?: boolean
 }
 
 export interface LeafDetail {

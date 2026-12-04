@@ -42,6 +42,7 @@ fn wrap_node(expr: ScopedExpr, sink: &Sink, counter: &mut usize) -> (ScopedExpr,
         eval,
         children,
         runtime: None,
+        failed: false,
     };
 
     let wrapped = ScopedExpr::Custom(Box::new(TracingNode::new(id, inner, sink.clone())));
